@@ -15,7 +15,7 @@ Investigation of a live phishing alert queue covering legitimate onboarding mail
 ```mermaid
 flowchart LR
     A[Inbound email] --> B[Alert queue]
-    B --> C[SIEM email and firewall logs]
+    B --> C[SIEM logs]
     B --> D[Documentation and playbook]
     B --> E[Threat intelligence lookup]
     C --> F[Classification]
@@ -23,6 +23,8 @@ flowchart LR
     E --> F
     F --> G[Close or escalate]
 ```
+
+The SIEM checks cover email logs and firewall logs.
 
 ## Tools Used
 
