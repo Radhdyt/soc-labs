@@ -6,19 +6,21 @@ Background in QA automation at PT United Tractors Tbk. Current focus is entry le
 
 ## Skills and Tools
 
-| Area | Tools and concepts |
-|---|---|
-| Alert triage | Alert queue review, true/false positive classification, escalation notes |
-| Log analysis | Email logs, firewall logs, Sysmon process events, PowerShell logs |
-| Threat intelligence | VirusTotal, urlscan.io, TryDetectThis |
-| Frameworks | MITRE ATT&CK basics |
-| Scripting and QA | Python, Selenium WebDriver, NUnit |
+- **Alert triage:** alert queue review, true/false positive classification, escalation notes.
+- **Log analysis:** email logs, firewall logs, Sysmon process events, PowerShell logs.
+- **Threat intelligence:** VirusTotal, urlscan.io, TryDetectThis.
+- **Frameworks:** MITRE ATT&CK basics.
+- **Scripting and QA:** Python, Selenium WebDriver, NUnit.
 
 ## Labs
 
-| # | Lab | Platform | Main skills | Result | Status |
-|---|---|---|---|---|---|
-| 01 | Introduction to Phishing | TryHackMe SOC Simulator | Email triage, firewall logs, threat intel | 5 of 5 alerts classified correctly | Complete |
+### 01 - Introduction to Phishing
+
+- Platform: TryHackMe SOC Simulator.
+- Main skills: email triage, firewall logs, threat intel.
+- Result: 5 of 5 alerts classified correctly.
+- Status: Complete.
+- Link: [01-introduction-to-phishing/README.md](01-introduction-to-phishing/README.md)
 
 Planned next labs: Wazuh home lab, Windows authentication log analysis, phishing email analysis, and Cisco Networking Basics Packet Tracer notes.
 

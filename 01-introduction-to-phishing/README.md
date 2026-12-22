@@ -13,11 +13,11 @@ Investigation of a live phishing alert queue covering legitimate onboarding mail
 ## Scenario Flow
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Inbound email] --> B[Alert queue]
     B --> C[SIEM logs]
-    B --> D[Documentation and playbook]
-    B --> E[Threat intelligence lookup]
+    B --> D[Docs and playbook]
+    B --> E[TI lookup]
     C --> F[Classification]
     D --> F
     E --> F
@@ -35,13 +35,35 @@ The SIEM checks cover email logs and firewall logs.
 
 ## Alert Summary
 
-| ID | Alert | Classification | Key evidence |
-|---|---|---|---|
-| 8814 | Inbound email with suspicious external link (onboarding) | False Positive | Internal HR email confirms hrconnex.thm is the legitimate third-party onboarding partner. J. Garcia was expecting the setup link. URL analysis clean. |
-| 8815 | Inbound email with suspicious external link (fake Amazon delivery) | True Positive | Lookalike domain amazon.biz, generic greeting, 48-hour urgency, shortened bit.ly URL. URL analysis returned malicious. |
-| 8816 | Access to blacklisted external URL blocked by firewall | True Positive | Endpoint 10.20.2.17 attempted the same bit.ly URL. Firewall blocked the connection under the Blocked Websites rule, so no page load or data submission occurred. |
-| 8817 | Inbound email with suspicious external link (fake Microsoft sign-in) | True Positive, escalated | Lookalike domain m1crosoftsupport.co claims unusual sign-in activity. URL analysis returned malicious, and firewall logs show the login page was accessed with action allowed. |
-| 8818 | Inbound email with suspicious external link (onboarding, second delivery) | False Positive | Same legitimate onboarding flow as 8814, confirmed by internal HR correspondence that the partner domain is expected. |
+### 8814 - Onboarding email
+
+Classification: False Positive
+
+Internal HR email confirms hrconnex.thm is the legitimate third-party onboarding partner. J. Garcia was expecting the setup link. URL analysis returned clean.
+
+### 8815 - Fake Amazon delivery email
+
+Classification: True Positive
+
+Lookalike domain amazon.biz, generic greeting, 48-hour urgency, shortened bit.ly URL. URL analysis returned malicious.
+
+### 8816 - Blacklisted URL access blocked by firewall
+
+Classification: True Positive
+
+Endpoint 10.20.2.17 attempted the same bit.ly URL. The firewall blocked the connection under the Blocked Websites rule, so no page load or data submission occurred.
+
+### 8817 - Fake Microsoft sign-in email
+
+Classification: True Positive, escalated
+
+Lookalike domain m1crosoftsupport.co claims unusual sign-in activity. URL analysis returned malicious, and firewall logs show the login page was accessed with action allowed.
+
+### 8818 - Onboarding email, second delivery
+
+Classification: False Positive
+
+Same legitimate onboarding flow as 8814, confirmed by internal HR correspondence that the partner domain is expected.
 
 ## How to Reproduce
 
