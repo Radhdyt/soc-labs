@@ -1,14 +1,42 @@
 # SOC Labs
 
-Hands-on SOC analyst labs and investigations by Raditya Hidayat.
+Hands-on SOC analyst labs by Raditya Hidayat, documenting alert triage, log analysis, and incident investigation work in simulated environments.
 
-These labs document alert triage work in simulated SOC environments: email investigation, log analysis in a SIEM, firewall and proxy log checks, threat intelligence enrichment, true/false positive classification, case reports, and escalation decisions.
+Background in QA automation at PT United Tractors Tbk. Current focus is entry level SOC work: email analysis, SIEM log review, firewall log checks, threat intelligence enrichment, and case documentation.
+
+## Skills and Tools
+
+| Area | Tools and concepts |
+|---|---|
+| Alert triage | Alert queue review, true/false positive classification, escalation notes |
+| Log analysis | Email logs, firewall logs, Sysmon process events, PowerShell logs |
+| Threat intelligence | VirusTotal, urlscan.io, TryDetectThis |
+| Frameworks | MITRE ATT&CK basics |
+| Scripting and QA | Python, Selenium WebDriver, NUnit |
 
 ## Labs
 
-- [01 - Introduction to Phishing (TryHackMe SOC Simulator)](01-introduction-to-phishing/README.md)
+| # | Lab | Platform | Main skills | Result | Status |
+|---|---|---|---|---|---|
+| 01 | Introduction to Phishing | TryHackMe SOC Simulator | Email triage, firewall logs, threat intel | 5 of 5 alerts classified correctly | Complete |
+
+Planned next labs: Wazuh home lab, Windows authentication log analysis, phishing email analysis, and Cisco Networking Basics Packet Tracer notes.
+
+## How Each Lab Is Documented
+
+Each lab folder contains a README with the scenario purpose, tools used, investigation steps, evidence, findings, lessons learned, and limitations. Screenshots are included only where they support the findings.
+
+## Repository Structure
+
+```text
+soc-labs/
+├── README.md
+└── 01-introduction-to-phishing/
+    ├── README.md
+    └── screenshots/
+```
 
 ## Notes
 
-- All activity in these labs was performed in isolated training environments with synthetic data.
-- Evidence shown here is sanitized to scenario data only.
+- All activity was performed in isolated training environments with synthetic data.
+- Lab results describe simulated scenarios only and are not presented as production SOC experience.

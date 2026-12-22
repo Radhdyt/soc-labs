@@ -1,11 +1,28 @@
 # Introduction to Phishing - TryHackMe SOC Simulator
 
-## Overview
+Investigation of a live phishing alert queue covering legitimate onboarding mail, fake delivery and sign-in lures, and firewall access attempts.
 
-Completed the Introduction to Phishing scenario in the TryHackMe SOC Simulator. The scenario presents a live alert queue with five alerts mixing legitimate onboarding mail, phishing lures, and firewall access attempts. Each alert was investigated in the SIEM, checked against internal documentation, and enriched with threat intelligence before classification.
+## Result
 
-Result: **5 of 5 alerts classified correctly** (3 true positives, 2 false positives).
-Mean time to resolve: 2 minutes. Mean dwell time: 5 minutes.
+- Alerts closed: 5 of 5
+- True positives correctly identified: 3 of 3
+- False positives correctly identified: 2 of 2
+- Mean time to resolve: 2 minutes
+- Mean dwell time: 5 minutes
+
+## Scenario Flow
+
+```mermaid
+flowchart LR
+    A[Inbound email] --> B[Alert queue]
+    B --> C[SIEM email and firewall logs]
+    B --> D[Documentation and playbook]
+    B --> E[Threat intelligence lookup]
+    C --> F[Classification]
+    D --> F
+    E --> F
+    F --> G[Close or escalate]
+```
 
 ## Tools Used
 
@@ -24,6 +41,16 @@ Mean time to resolve: 2 minutes. Mean dwell time: 5 minutes.
 | 8817 | Inbound email with suspicious external link (fake Microsoft sign-in) | True Positive, escalated | Lookalike domain m1crosoftsupport.co claims unusual sign-in activity. URL analysis returned malicious, and firewall logs show the login page was accessed with action allowed. |
 | 8818 | Inbound email with suspicious external link (onboarding, second delivery) | False Positive | Same legitimate onboarding flow as 8814, confirmed by internal HR correspondence that the partner domain is expected. |
 
+## How to Reproduce
+
+1. Open the Introduction to Phishing scenario in the TryHackMe SOC Simulator.
+2. Select Splunk as the SIEM platform and start the scenario.
+3. Assign incoming alerts from the queue and open the alert details.
+4. Search the SIEM for the sender domain, recipient, and every URL in the message.
+5. Check firewall or proxy logs for attempts to access those URLs and record whether each connection was allowed or blocked.
+6. Check the scenario documentation for confirmed business relationships.
+7. Run URL/IP reputation checks, classify the alert from the combined evidence, and write the case report.
+
 ## Investigation Method
 
 For each email alert, the same checks were applied before classification:
@@ -34,13 +61,6 @@ For each email alert, the same checks were applied before classification:
 4. Run the URL/IP through threat intelligence lookup.
 5. Classify true positive or false positive from the combined evidence, then decide escalation from observed impact: no interaction means close with a block recommendation, successful access to a malicious login page means escalate for account verification and reset.
 
-## Lessons Learned
-
-- A clean threat intelligence verdict does not make a message benign when the content itself is a lure; a malicious verdict matters most when combined with firewall evidence.
-- Blocked versus allowed is the deciding factor for escalation on external-link alerts. Blocked access ended as a low-impact true positive. Allowed access to a fake login page required escalation because credential submission could not be ruled out.
-- Internal documentation settled the onboarding alerts: the same sender domain and link pattern was legitimate business mail once HR confirmed the partner relationship and the expected recipient.
-- Alert severity labels alone were not reliable. Several low severity items still needed full evidence checks, and one high severity firewall alert needed no escalation because the control worked.
-
 ## Results
 
 True positive identification rate: 100%. False positive identification rate: 100%.
@@ -50,3 +70,15 @@ True positive identification rate: 100%. False positive identification rate: 100
 ![False positive results](screenshots/results-false-positives.png)
 
 ![Identification rates](screenshots/results-identification-rates.png)
+
+## Lessons Learned
+
+- A clean threat intelligence verdict does not make a message benign when the content itself is a lure. A malicious verdict matters most when combined with firewall evidence.
+- Blocked versus allowed is the deciding factor for escalation on external-link alerts. Blocked access ended as a low-impact true positive. Allowed access to a fake login page required escalation because credential submission could not be ruled out.
+- Internal documentation settled the onboarding alerts: the same sender domain and link pattern was legitimate business mail once HR confirmed the partner relationship and the expected recipient.
+- Alert severity labels alone were not reliable. Several low severity items still needed full evidence checks, and one high severity firewall alert needed no escalation because the control worked.
+
+## Limitations and Next Steps
+
+- This was one short introductory scenario with synthetic logs. Classifications reflect the evidence seeded in the scenario, not production alert volume or tooling.
+- Next labs planned for this repository are a Wazuh home lab, Windows authentication log analysis, a standalone phishing email analysis, and Cisco Networking Basics Packet Tracer notes.
