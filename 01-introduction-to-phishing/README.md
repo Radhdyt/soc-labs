@@ -1,0 +1,42 @@
+# Introduction to Phishing - TryHackMe SOC Simulator
+
+## Overview
+
+Completed the Introduction to Phishing scenario in the TryHackMe SOC Simulator. The scenario presents a live alert queue with five alerts mixing legitimate onboarding mail, phishing lures, and firewall access attempts. Each alert was investigated in the SIEM, checked against internal documentation, and enriched with threat intelligence before classification.
+
+Result: **5 of 5 alerts classified correctly** (3 true positives, 2 false positives).
+Mean time to resolve: 2 minutes. Mean dwell time: 5 minutes.
+
+## Tools Used
+
+- TryHackMe SOC Simulator dashboard (alert queue, case reports)
+- SIEM log search (email and firewall logs)
+- TryDetectThis (URL/IP reputation checks)
+- Scenario documentation and playbooks
+
+## Alert Summary
+
+| ID | Alert | Classification | Key evidence |
+|---|---|---|---|
+| 8814 | Inbound email with suspicious external link (onboarding) | False Positive | Internal HR email confirms hrconnex.thm is the legitimate third-party onboarding partner. J. Garcia was expecting the setup link. URL analysis clean. |
+| 8815 | Inbound email with suspicious external link (fake Amazon delivery) | True Positive | Lookalike domain amazon.biz, generic greeting, 48-hour urgency, shortened bit.ly URL. URL analysis returned malicious. |
+| 8816 | Access to blacklisted external URL blocked by firewall | True Positive | Endpoint 10.20.2.17 attempted the same bit.ly URL. Firewall blocked the connection under the Blocked Websites rule, so no page load or data submission occurred. |
+| 8817 | Inbound email with suspicious external link (fake Microsoft sign-in) | True Positive, escalated | Lookalike domain m1crosoftsupport.co claims unusual sign-in activity. URL analysis returned malicious, and firewall logs show the login page was accessed with action allowed. |
+| 8818 | Inbound email with suspicious external link (onboarding, second delivery) | False Positive | Same legitimate onboarding flow as 8814, confirmed by internal HR correspondence that the partner domain is expected. |
+
+## Investigation Method
+
+For each email alert, the same checks were applied before classification:
+
+1. Read the full email fields in the alert and in the SIEM raw event (sender, recipient, subject, content, attachment, direction, timestamp).
+2. Search the SIEM for the sender domain and any related internal correspondence that confirms or denies a legitimate business relationship.
+3. Search firewall/proxy logs for attempts to access the URLs in the email and record whether the action was allowed or blocked.
+4. Run the URL/IP through threat intelligence lookup.
+5. Classify true positive or false positive from the combined evidence, then decide escalation from observed impact: no interaction means close with a block recommendation, successful access to a malicious login page means escalate for account verification and reset.
+
+## Lessons Learned
+
+- A clean threat intelligence verdict does not make a message benign when the content itself is a lure; a malicious verdict matters most when combined with firewall evidence.
+- Blocked versus allowed is the deciding factor for escalation on external-link alerts. Blocked access ended as a low-impact true positive. Allowed access to a fake login page required escalation because credential submission could not be ruled out.
+- Internal documentation settled the onboarding alerts: the same sender domain and link pattern was legitimate business mail once HR confirmed the partner relationship and the expected recipient.
+- Alert severity labels alone were not reliable. Several low severity items still needed full evidence checks, and one high severity firewall alert needed no escalation because the control worked.
