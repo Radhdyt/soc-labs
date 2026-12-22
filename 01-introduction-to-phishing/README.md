@@ -40,3 +40,13 @@ For each email alert, the same checks were applied before classification:
 - Blocked versus allowed is the deciding factor for escalation on external-link alerts. Blocked access ended as a low-impact true positive. Allowed access to a fake login page required escalation because credential submission could not be ruled out.
 - Internal documentation settled the onboarding alerts: the same sender domain and link pattern was legitimate business mail once HR confirmed the partner relationship and the expected recipient.
 - Alert severity labels alone were not reliable. Several low severity items still needed full evidence checks, and one high severity firewall alert needed no escalation because the control worked.
+
+## Results
+
+True positive identification rate: 100%. False positive identification rate: 100%.
+
+![True positive results](screenshots/results-true-positives.png)
+
+![False positive results](screenshots/results-false-positives.png)
+
+![Identification rates](screenshots/results-identification-rates.png)
