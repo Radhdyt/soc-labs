@@ -32,6 +32,16 @@ flowchart TB
 - TryDetectThis (URL/IP reputation checks)
 - Scenario documentation and playbooks
 
+## How to Reproduce
+
+1. Open the Phishing Unfolding scenario in the TryHackMe SOC Simulator.
+2. Select Splunk as the SIEM platform and start the scenario.
+3. Assign incoming alerts from the queue and open the alert details.
+4. Search the SIEM by host name, user, sender domain, filename, process name, and parent PID to reconstruct the timeline.
+5. Check email logs, firewall logs, Sysmon events, and PowerShell logs for each stage of the chain.
+6. Run URL/IP reputation checks where an indicator is present.
+7. Classify each alert from its specific evidence, write the case report, and escalate confirmed chain events to L2/IR.
+
 ## Attack Chain
 
 1. A ZIP invoice attachment was delivered to the CEO mailbox on win-3450.
