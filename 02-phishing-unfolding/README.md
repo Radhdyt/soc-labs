@@ -15,13 +15,13 @@ Investigation of a live phishing attack chain that developed from a malicious in
 
 ```mermaid
 flowchart TB
-    A[Phishing email with ZIP] --> B[Attachment opened]
-    B --> C[PowerShell reverse shell]
-    C --> D[Host reconnaissance]
-    D --> E[PowerView AD enumeration]
-    E --> F[Finance share access]
+    A[Phishing email] --> B[ZIP opened]
+    B --> C[Reverse shell]
+    C --> D[Recon]
+    D --> E[PowerView]
+    E --> F[Share access]
     F --> G[File staging]
-    G --> H[Archive creation]
+    G --> H[Archive]
     H --> I[DNS exfiltration]
 ```
 
