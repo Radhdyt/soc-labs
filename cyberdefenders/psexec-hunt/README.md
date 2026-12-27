@@ -6,6 +6,7 @@ Category: Network Forensics. Difficulty: easy. Tools: Wireshark.
 
 - Questions answered: 7 of 7
 - Status: complete
+- Achievement: [psexec-hunt](https://cyberdefenders.org/blueteam-ctf-challenges/achievements/radityahidayat40/psexec-hunt/)
 
 ## Scenario
 

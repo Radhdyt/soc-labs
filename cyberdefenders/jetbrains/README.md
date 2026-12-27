@@ -6,6 +6,7 @@ Category: Network Forensics. Difficulty: easy. Tools: Wireshark, NetworkMiner, B
 
 - Questions answered: 9 of 9
 - Status: complete
+- Achievement: [jetbrains](https://cyberdefenders.org/blueteam-ctf-challenges/achievements/radityahidayat40/jetbrains/)
 
 ## Scenario
 

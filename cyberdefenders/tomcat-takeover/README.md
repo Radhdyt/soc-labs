@@ -6,6 +6,7 @@ Category: Network Forensics. Difficulty: easy. Tools: Wireshark.
 
 - Questions answered: 8 of 8
 - Status: complete
+- Achievement: [tomcat-takeover](https://cyberdefenders.org/blueteam-ctf-challenges/achievements/radityahidayat40/tomcat-takeover/)
 
 ## Scenario
 

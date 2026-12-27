@@ -6,6 +6,7 @@ Category: Network Forensics. Difficulty: easy. Tools: Wireshark.
 
 - Questions answered: 5 of 5
 - Status: complete
+- Achievement: [poisonedcredentials](https://cyberdefenders.org/blueteam-ctf-challenges/achievements/radityahidayat40/poisonedcredentials/)
 
 ## Scenario
 

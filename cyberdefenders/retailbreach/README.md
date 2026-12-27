@@ -6,6 +6,7 @@ Category: Network Forensics. Difficulty: easy. Tools: Wireshark, NetworkMiner, B
 
 - Questions answered: 7 of 7
 - Status: complete
+- Achievement: [retailbreach](https://cyberdefenders.org/blueteam-ctf-challenges/achievements/radityahidayat40/retailbreach/)
 
 ## Scenario
 

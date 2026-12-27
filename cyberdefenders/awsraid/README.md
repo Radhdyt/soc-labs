@@ -6,6 +6,7 @@ Category: Cloud Forensics. Difficulty: easy. Tools: Splunk.
 
 - Questions answered: 6 of 6
 - Status: complete
+- Achievement: [awsraid](https://cyberdefenders.org/blueteam-ctf-challenges/achievements/radityahidayat40/awsraid/)
 
 ## Scenario
 
